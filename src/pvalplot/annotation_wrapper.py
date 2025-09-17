@@ -7,6 +7,30 @@ from .annotation_hline import add_horizontal_line_annot
 from .annotation_pvalues import add_pbars_annot
 
 def wrapped(original_func):
+    """Wrapper to add functionalities to default sns plot function calls. Use example:
+
+    from matplotlib import pyplot as plt
+    import seaborn as sns
+    from pvalplot.annotation_wrapper import wrapped
+
+    sns.boxplot = wrapped(sns.boxplot)
+    df = sns.load_dataset("tips")
+    sns.boxplot(
+        y="total_bill",
+        x="day",
+        data=df,
+        sample_size_annotation=True,
+        horizontal_line = "median",
+        pbars=dict({
+            'font_ylim': None,
+            'yshift_c': None,
+            'font_ndigits': 2,
+            'group': None,
+            'hue_col': None
+        }),
+        )    
+
+    """
 
     def wrapper(*args, **kwargs):
 
