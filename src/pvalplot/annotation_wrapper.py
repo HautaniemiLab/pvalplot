@@ -23,6 +23,7 @@ def wrapped(original_func):
         val_col = kwargs.get("y", args[1] if len(args) > 0 else None)
         data = kwargs.get("data", args[2] if len(args) > 2 else None)
 
+        # Add p value brackets
         if pbars is not None:
 
             font_ylim = pbars.get('font_ylim', None)
@@ -32,9 +33,12 @@ def wrapped(original_func):
             hue_col = pbars.get('hue_col', None)
 
             add_pbars_annot(ax, data, group_col, val_col, font_ylim, yshift_c, font_ndigits, group, hue_col)
+        
+        # Add sample size annotations
         if sample_size_annotation:        
             ax = add_sample_annot2(ax, data, group_col)
 
+        # Add horizontal lines
         if horizontal_line is not None:
             if horizontal_line == True:
                 horizontal_line = "mean"
